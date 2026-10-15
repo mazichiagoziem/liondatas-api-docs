@@ -3,17 +3,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liondatas API Documentation</title>
+    <script src="https://cdn.redoc.ly/redoc/v2.5.0/bundles/redoc.standalone.js"></script>
 </head>
 <body>
-    <div id="redoc-container"></div><script type="module">
-    import { init } from 'https://cdn.redoc.ly/redoc/v3.x/bundles/redoc.standalone.js';
+    <div id="redoc-container"></div><script>
+    const container = document.getElementById('redoc-container');
 
-    init(
-        // 'http://localhost:5008/swagger/v1/swagger.json',
-        'https://staging-api.liondatas.com/swagger/v1/swagger.json',
-        {},
-        document.getElementById('redoc-container')
-    );
+    console.log('Redoc container:', container);
+    console.log('Redoc available:', typeof Redoc);
+
+    if (container && typeof Redoc !== 'undefined') {
+        Redoc.init(
+            // 'http://localhost:5008/swagger/v1/swagger.json',
+            'https://staging-api.liondatas.com/swagger/v1/swagger.json',
+            {},
+            container
+        );
+    }
 </script>
 
 </body>
