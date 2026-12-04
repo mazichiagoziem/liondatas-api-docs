@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liondatas Realtime Notifications</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/@asyncapi/react-component@latest/styles/default.min.css">
+
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .docs-nav {
+            padding: 16px 24px;
+            background: #171717;
+            color: white;
+        }
+
+        .docs-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .docs-nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav class="docs-nav">
+        <a href="./index.html">← Back to REST API Documentation</a>
+    </nav>
+
+    <div id="asyncapi"></div>
+
+    <script src="https://unpkg.com/@asyncapi/react-component@latest/browser/standalone/index.js"></script>
+
+    <script>
+        AsyncApiStandalone.render({
+            schema: {
+                url: './notifications-asyncapi.json'
+            },
+            config: {
+                show: {
+                    sidebar: true
+                }
+            }
+        }, document.getElementById('asyncapi'));
+    </script>
+</body>
+</html>

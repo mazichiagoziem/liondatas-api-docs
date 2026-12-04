@@ -1,0 +1,120 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Liondatas Realtime Notifications",
+    "version": "1.0.0",
+    "description": "Documentation for realtime transaction notifications delivered to authenticated Liondatas clients through SignalR."
+  },
+  "servers": {
+    "liondatas-staging": {
+      "host": "staging-api.liondatas.com",
+      "protocol": "https",
+      "description": "Liondatas staging API. SignalR establishes connections through the notification hub endpoint."
+    }
+  },
+  "defaultContentType": "application/json",
+  "channels": {
+    "notificationEvents": {
+      "address": "/api/hubs/notifications",
+      "servers": [
+        {
+          "$ref": "#/servers/liondatas-staging"
+        }
+      ],
+      "messages": {
+        "notificationReceived": {
+          "$ref": "#/components/messages/NotificationReceived"
+        }
+      },
+      "description": "Authenticated SignalR notification hub. Connected clients receive notification events belonging to their authenticated user."
+    }
+  },
+  "operations": {
+    "receiveNotification": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/notificationEvents"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/notificationEvents/messages/notificationReceived"
+        }
+      ],
+      "summary": "Receive a realtime notification",
+      "description": "The server sends NotificationReceived events to the authenticated user's SignalR connection. Clients cannot subscribe to another user's notification group."
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "authCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "x_auth",
+        "description": "HttpOnly authentication cookie containing the user's access token."
+      },
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "x_session",
+        "description": "HttpOnly cookie containing the application's session UUID. The session must belong to the authenticated user and remain active."
+      }
+    },
+    "messages": {
+      "NotificationReceived": {
+        "name": "NotificationReceived",
+        "title": "Notification Received",
+        "summary": "A realtime notification delivered to a connected client.",
+        "contentType": "application/json",
+        "payload": {
+          "$ref": "#/components/schemas/RealtimeNotification"
+        }
+      }
+    },
+    "schemas": {
+      "RealtimeNotification": {
+        "type": "object",
+        "required": [
+          "type",
+          "transactionId",
+          "serviceType",
+          "status",
+          "updatedAt"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Notification event type."
+          },
+          "transactionId": {
+            "type": "string",
+            "description": "Identifier of the associated transaction."
+          },
+          "serviceType": {
+            "type": "string",
+            "description": "Service associated with the transaction."
+          },
+          "status": {
+            "type": "string",
+            "description": "Current transaction status."
+          },
+          "message": {
+            "type": "string",
+            "nullable": true,
+            "description": "Optional notification message."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time the notification was updated."
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "authCookie": [],
+      "sessionCookie": []
+    }
+  ]
+}
