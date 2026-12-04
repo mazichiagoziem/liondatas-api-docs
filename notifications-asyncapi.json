@@ -8,8 +8,9 @@
   "servers": {
     "liondatas-staging": {
       "host": "staging-api.liondatas.com",
+      "pathname": "/api/hubs/notifications",
       "protocol": "https",
-      "description": "Liondatas staging API. SignalR establishes connections through the notification hub endpoint."
+      "description": "Liondatas staging API notification hub."
     }
   },
   "defaultContentType": "application/json",
@@ -26,7 +27,7 @@
           "$ref": "#/components/messages/NotificationReceived"
         }
       },
-      "description": "Authenticated SignalR notification hub. Connected clients receive notification events belonging to their authenticated user."
+      "description": "Authenticated SignalR notification hub. The PWA connects using the HttpOnly x_auth authentication cookie and x_session session cookie. Both cookies are validated by the Liondatas authentication middleware. Connections without a valid authenticated session are rejected."
     }
   },
   "operations": {
@@ -41,24 +42,10 @@
         }
       ],
       "summary": "Receive a realtime notification",
-      "description": "The server sends NotificationReceived events to the authenticated user's SignalR connection. Clients cannot subscribe to another user's notification group."
+      "description": "The server sends NotificationReceived events to the authenticated user's SignalR connection. Each connection is automatically assigned to the user's notification group. Clients cannot subscribe to another user's notification group."
     }
   },
   "components": {
-    "securitySchemes": {
-      "authCookie": {
-        "type": "apiKey",
-        "in": "cookie",
-        "name": "x_auth",
-        "description": "HttpOnly authentication cookie containing the user's access token."
-      },
-      "sessionCookie": {
-        "type": "apiKey",
-        "in": "cookie",
-        "name": "x_session",
-        "description": "HttpOnly cookie containing the application's session UUID. The session must belong to the authenticated user and remain active."
-      }
-    },
     "messages": {
       "NotificationReceived": {
         "name": "NotificationReceived",
@@ -110,11 +97,5 @@
         }
       }
     }
-  },
-  "security": [
-    {
-      "authCookie": [],
-      "sessionCookie": []
-    }
-  ]
+  }
 }
