@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Liondatas API authentication documentation.">
+    <title>Authentication | Liondatas API Documentation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8fafc;
+            color: #1e293b;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #111827;
+            padding: 18px 24px;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #f55fa8;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 24px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #111827;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-top: 36px;
+            color: #111827;
+        }
+
+        p {
+            color: #475569;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 20px;
+        }
+
+        .auth-card h3 {
+            margin-top: 0;
+            color: #111827;
+        }
+
+        pre {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 18px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin-top: 32px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html">REST API</a>
+            <a href="notification.html">Realtime Notifications</a>
+            <a href="authentication.html" class="active">Authentication</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Authentication</h1>
+
+        <p>
+            The Liondatas API supports two authentication methods depending
+            on the type of client making the request.
+        </p>
+
+        <section class="auth-card">
+            <h3>Mobile Applications</h3>
+
+            <p>
+                Mobile applications must authenticate API requests using
+                Bearer token authentication.
+            </p>
+
+            <p>Include the following headers in authenticated requests:</p>
+
+            <pre><code>Authorization: Bearer &lt;x_auth&gt;
+X-Session-ID: &lt;session_id&gt;</code></pre>
+        </section>
+
+        <section class="auth-card">
+            <h3>PWA (Browser)</h3>
+
+            <p>
+                The Liondatas Progressive Web App uses cookie-based
+                authentication. The browser automatically includes the
+                authentication cookies with requests.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        Liondatas API Documentation
+    </footer>
+</body>
+</html>

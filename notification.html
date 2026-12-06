@@ -3,52 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liondatas Realtime Notifications</title>
-
-    <link rel="stylesheet" href="https://unpkg.com/@asyncapi/react-component@latest/styles/default.min.css">
+    <meta name="description" content="Liondatas realtime notification documentation.">
+    <title>Realtime Notifications | Liondatas API Documentation</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
+            background: #f8fafc;
+            color: #1e293b;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
         }
 
         .docs-nav {
-            padding: 16px 24px;
-            background: #171717;
-            color: white;
+            padding: 18px 24px;
+            background: #111827;
+        }
+
+        .docs-nav div {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
         }
 
         .docs-nav a {
-            color: white;
+            color: #e5e7eb;
             text-decoration: none;
             font-size: 14px;
         }
 
-        .docs-nav a:hover {
-            text-decoration: underline;
+        .docs-nav a:hover,
+        .docs-nav a.active {
+            color: #f55fa8;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 24px;
+        }
+
+        h1, h2, h3 {
+            color: #111827;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-top: 36px;
+        }
+
+        p {
+            color: #475569;
+        }
+
+        .docs-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 20px;
+        }
+
+        .docs-card h3 {
+            margin-top: 0;
+        }
+
+        pre {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 18px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin-top: 32px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
         }
     </style>
 </head>
+
 <body>
     <nav class="docs-nav">
-        <a href="./index.html">← Back to REST API Documentation</a>
+        <div>
+            <a href="./index.html">REST API</a>
+            <a href="./notification.html" class="active">Realtime Notifications</a>
+            <a href="./authentication.html">Authentication</a>
+        </div>
     </nav>
 
-    <div id="asyncapi"></div>
+    <main>
+        <h1>Realtime Notifications</h1>
 
-    <script src="https://unpkg.com/@asyncapi/react-component@latest/browser/standalone/index.js"></script>
+        <p>
+            Liondatas delivers realtime transaction updates to authenticated
+            clients through SignalR.
+        </p>
 
-    <script>
-        AsyncApiStandalone.render({
-            schema: {
-                url: './notifications-asyncapi.json'
-            },
-            config: {
-                show: {
-                    sidebar: true
-                }
-            }
-        }, document.getElementById('asyncapi'));
-    </script>
+        <section class="docs-card">
+            <h3>Connection Endpoint</h3>
+
+            <pre><code>https://staging-api.liondatas.com/api/hubs/notifications</code></pre>
+
+            <p>
+                The connection requires authentication. See the
+                <a href="./authentication.html">Authentication documentation</a>
+                for the required authentication method.
+            </p>
+        </section>
+
+        <section class="docs-card">
+            <h3>Event</h3>
+
+            <p>
+                Listen for the following server event:
+            </p>
+
+            <pre><code>NotificationReceived</code></pre>
+
+            <p>
+                Whenever a transaction is updated, the API sends a
+                notification to the authenticated user's connection.
+            </p>
+        </section>
+
+        <section class="docs-card">
+            <h3>Notification Response</h3>
+
+            <p>
+                The API returns a notification object in the following format:
+            </p>
+
+            <pre><code>{
+  "type": "transaction_updated",
+  "transactionId": "transaction-id",
+  "serviceType": "data",
+  "status": "successful",
+  "message": "Your purchase was successful.",
+  "updatedAt": "2026-12-02T18:30:00Z"
+}</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        Liondatas API Documentation
+    </footer>
 </body>
 </html>

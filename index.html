@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Liondatas API documentation for REST API, authentication and realtime notifications.">
     <title>Liondatas API Documentation</title>
 
     <script src="https://cdn.redoc.ly/redoc/v2.5.0/bundles/redoc.standalone.js"></script>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
@@ -16,10 +21,10 @@
 
         .docs-nav {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 24px;
-            background: #171717;
+            flex-direction: column;
+            gap: 16px;
+            padding: 18px 20px;
+            background: #111827;
             color: white;
         }
 
@@ -28,28 +33,48 @@
             font-weight: 600;
         }
 
+        .docs-nav .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
         .docs-nav a {
-            color: white;
+            color: #e5e7eb;
             text-decoration: none;
-            font-size: 14px;
-            padding: 9px 14px;
-            border: 1px solid #555;
+            font-size: 13px;
+            padding: 9px 12px;
+            border: 1px solid #4b5563;
             border-radius: 6px;
         }
 
-        .docs-nav a:hover {
-            background: #333;
+        .docs-nav a:hover,
+        .docs-nav a.active {
+            color: #f55fa8;
+            border-color: #f55fa8;
+        }
+
+        @media (min-width: 600px) {
+            .docs-nav {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 24px;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <nav class="docs-nav">
         <div class="brand">Liondatas API Documentation</div>
 
-        <a href="./notification.html">
-            Realtime Notifications →
-        </a>
+        <div class="links">
+            <a href="./index.html" class="active">REST API</a>
+            <a href="./authentication.html">Authentication</a>
+            <a href="./notification.html">Realtime Notifications</a>
+        </div>
     </nav>
 
     <div id="redoc-container"></div>
